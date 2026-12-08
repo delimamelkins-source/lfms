@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFMS – Campus Lost &amp; Found Items</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="items.html" class="brand">
+        <span class="brand-badge">LFMS</span>
+        <div>
+          Lost &amp; Found Management System
+          <span class="brand-sub">Campus Item Portal</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="items.html" class="nav-link active">Browse Items</a>
+        <a href="admin.html" class="nav-link" id="adminNavLink" style="display:none;">Admin Dashboard</a>
+        <div class="user-pill">
+          <span id="navUserName">Loading...</span>
+          <span class="role-tag" id="navUserRole">student</span>
+        </div>
+        <button type="button" class="btn btn-ghost-light" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="page-title">
+        <h1>Campus Lost &amp; Found Reports</h1>
+        <p>Search verified campus items, submit a report, or manage your submitted items.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="openReportModalBtn">+ Report Lost / Found Item</button>
+    </div>
+
+    <!-- Feed Tabs -->
+    <div class="view-tabs">
+      <button type="button" class="view-tab active" id="tabAllItems">Verified Campus Feed</button>
+      <button type="button" class="view-tab" id="tabMyItems">My Submitted Reports</button>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <form class="filter-bar" id="filterForm">
+      <div>
+        <label for="filterKeyword">Search Keyword</label>
+        <input type="text" id="filterKeyword" placeholder="Item name, brand, color, or location..." />
+      </div>
+      <div>
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterType">Report Type</label>
+        <select id="filterType">
+          <option value="">All Types</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterStatus">Case Status</label>
+        <select id="filterStatus">
+          <option value="">All Statuses</option>
+          <option value="open">Open</option>
+          <option value="claimed">Claimed</option>
+          <option value="returned">Returned</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <button type="button" class="btn btn-outline" id="resetFiltersBtn">Reset</button>
+      </div>
+    </form>
+
+    <!-- Items Grid -->
+    <div id="itemsContainer" class="items-grid"></div>
+  </main>
+
+  <!-- Create / Edit Item Modal -->
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="formModalTitle">Report Lost or Found Item</h3>
+        <button type="button" class="modal-close" id="closeFormModal">&times;</button>
+      </div>
+
+      <div id="formAlert" class="alert alert-error" style="display:none;"></div>
+
+      <form id="itemForm">
+        <input type="hidden" id="editItemId" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemType">Report Type *</label>
+            <select id="itemType" required>
+              <option value="lost">Lost Item (Requires Admin Verification)</option>
+              <option value="found">Found Item (Published Immediately)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="itemCategory">Category *</label>
+            <select id="itemCategory" required></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemName">Item Name *</label>
+          <input type="text" id="itemName" placeholder="e.g., Blue Foldable Umbrella" required />
+        </div>
+
+        <div class="form-group">
+          <label for="itemDescription">Description &amp; Distinguishing Marks *</label>
+          <textarea id="itemDescription" placeholder="Color, brand, stickers, or identifying features..." required></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemLocation">Location Lost / Found *</label>
+            <input type="text" id="itemLocation" placeholder="e.g., Library, 2nd Floor" required />
+          </div>
+          <div class="form-group">
+            <label for="itemDate">Date Lost / Found *</label>
+            <input type="date" id="itemDate" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemContact">Contact Information *</label>
+          <input type="text" id="itemContact" placeholder="Email, phone number, or office where surrendered" required />
+        </div>
+
+        <div class="form-group" id="statusGroup" style="display:none;">
+          <label for="itemStatus">Case Status</label>
+          <select id="itemStatus">
+            <option value="open">Open</option>
+            <option value="claimed">Claimed</option>
+            <option value="returned">Returned</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelFormBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveItemBtn">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Details Modal -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Item Report Details</h3>
+        <button type="button" class="modal-close" id="closeDetailModal">&times;</button>
+      </div>
+      <div id="detailContent"></div>
+      <div class="modal-actions" id="detailActions"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/items.js"></script>
+</body>
+</html>

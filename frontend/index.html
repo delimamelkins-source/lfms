@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFMS – Login &amp; Registration</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-badge">LFMS</span>
+        <div>
+          Lost &amp; Found Management System
+          <span class="brand-sub">Davao Oriental State University</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+        <button type="button" class="auth-tab" id="tabRegister">Student Register</button>
+      </div>
+
+      <div id="authAlert" class="alert" style="display:none;"></div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">School Email</label>
+          <input type="email" id="loginEmail" placeholder="name@dorsu.edu.ph" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign In</button>
+
+        <div class="demo-box">
+          <strong>Demo Accounts (Seeded in lfms.sql):</strong>
+          <div class="demo-btns">
+            <button type="button" class="btn btn-outline btn-sm" id="fillStudentBtn">
+              Fill Student (meljane@dorsu.edu.ph)
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="fillAdminBtn">
+              Fill Admin (admin@dorsu.edu.ph)
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;">
+        <div class="form-group">
+          <label for="regFullName">Full Name</label>
+          <input type="text" id="regFullName" placeholder="Juan Dela Cruz" required />
+        </div>
+        <div class="form-group">
+          <label for="regSchoolId">School ID</label>
+          <input type="text" id="regSchoolId" placeholder="2024-0150" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">School Email</label>
+          <input type="email" id="regEmail" placeholder="juan@dorsu.edu.ph" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password (min. 6 characters)</label>
+          <input type="password" id="regPassword" placeholder="Create a password" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="regSubmitBtn">Create Student Account</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

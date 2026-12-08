@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFMS – Administrator Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="admin.html" class="brand">
+        <span class="brand-badge">LFMS</span>
+        <div>
+          Lost &amp; Found Management System
+          <span class="brand-sub">Administrator Control Center</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="items.html" class="nav-link">Browse Campus Feed</a>
+        <a href="admin.html" class="nav-link active">Admin Dashboard</a>
+        <div class="user-pill">
+          <span id="navUserName">Loading...</span>
+          <span class="role-tag">ADMIN</span>
+        </div>
+        <button type="button" class="btn btn-ghost-light" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="page-title">
+        <h1>Administrator Dashboard</h1>
+        <p>Monitor lost &amp; found statistics, verify pending lost-item reports, and manage case statuses.</p>
+      </div>
+      <button type="button" class="btn btn-outline" id="refreshDashboardBtn">Refresh Data</button>
+    </div>
+
+    <!-- Summary Metric Cards (GET /api/dashboard/summary) -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Reports</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card pending-highlight">
+        <div class="stat-label">Pending Verification</div>
+        <div class="stat-value" id="statPending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Lost Reports</div>
+        <div class="stat-value" id="statLost">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Found Reports</div>
+        <div class="stat-value" id="statFound">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open Cases</div>
+        <div class="stat-value" id="statOpen">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Claimed</div>
+        <div class="stat-value" id="statClaimed">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Returned</div>
+        <div class="stat-value" id="statReturned">0</div>
+      </div>
+    </section>
+
+    <!-- Pending Lost-Item Verification Queue -->
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Pending Lost-Item Verifications</h2>
+          <p style="font-size:0.85rem; color:#475569;">
+            Lost-item reports stay hidden from the public campus list until verified by an administrator.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Reporter</th>
+              <th>Location &amp; Date</th>
+              <th>Contact</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pendingTableBody">
+            <tr><td colspan="7">Loading pending reports...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- All Item Reports Management Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>All Item Reports</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <select id="adminFilterVerification" style="width:auto;">
+            <option value="">All Verification States</option>
+            <option value="verified">Verified</option>
+            <option value="pending">Pending</option>
+          </select>
+          <select id="adminFilterType" style="width:auto;">
+            <option value="">All Types</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+          <select id="adminFilterStatus" style="width:auto;">
+            <option value="">All Statuses</option>
+            <option value="open">Open</option>
+            <option value="claimed">Claimed</option>
+            <option value="returned">Returned</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Item</th>
+              <th>Type</th>
+              <th>Verification</th>
+              <th>Reporter</th>
+              <th>Date</th>
+              <th>Case Status (Update)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="allItemsTableBody">
+            <tr><td colspan="8">Loading reports...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Item Detail Preview Modal -->
+  <div class="modal-backdrop" id="adminDetailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Item Report Details</h3>
+        <button type="button" class="modal-close" id="closeAdminDetail">&times;</button>
+      </div>
+      <div id="adminDetailContent"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="closeAdminDetailBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
